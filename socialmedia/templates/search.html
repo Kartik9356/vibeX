@@ -1,30 +1,42 @@
-<!-- !-- Button trigger modal -->
-{% load static %}
+<div
+  id="searchModal"
+  class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-60 backdrop-blur-sm transition-opacity duration-300 flex items-start justify-center pt-20"
+>
+  <div
+    class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl mx-4 p-2 transform transition-all scale-95 opacity-0"
+    id="searchContent"
+  >
+    <form
+      method="get"
+      action="{% url 'search_results' %}"
+      class="relative w-full"
+    >
+      {% csrf_token %}
 
-<!-- Modal -->
-<div class="modal fade" id="exampleModal3" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header d-flex align-content-center justify-content-center">
-<div class="w-100" >
-                <form method="get" action="{% url 'search_results' %}">
-                    {% csrf_token %}
-                    
-                        <div class="input-group rounded">
-                            <input type="text" name="q" placeholder="Search users and posts" class="form-control rounded"
-                                aria-label="Search" aria-describedby="search-addon" />
-                            <span class="input-group-text border-0" id="search-addon">
-                                <i class="fas fa-search" type="submit"></i>
-                            </span>
-                        </div>
-                    </div>
-                
-                
-                </form>
-
-            </div>
-            
-
+      <div class="relative flex items-center w-full">
+        <div
+          class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"
+        >
+          <i class="fa-solid fa-magnifying-glass text-indigo-500 text-lg"></i>
         </div>
-    </div>
+
+        <input
+          type="text"
+          name="q"
+          class="block w-full pl-12 pr-12 py-4 bg-transparent text-gray-900 placeholder-gray-400 focus:outline-none text-lg"
+          placeholder="Search for friends, posts, or tags..."
+          autocomplete="off"
+          autofocus
+        />
+
+        <button
+          type="button"
+          onclick="closeModal('searchModal')"
+          class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer text-gray-400 hover:text-red-500 transition"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+    </form>
+  </div>
 </div>

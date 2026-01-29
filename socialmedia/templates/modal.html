@@ -1,34 +1,63 @@
 {% load static %}
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h1 class="modal-title fs-5" id="exampleModalLabel">New Post</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
 
-                <form action="upload" method="POST" enctype="multipart/form-data">
-                    {% csrf_token %}
-                    <div class="mb-3">
-                        <img src="{% static 'css/upload.png' %}" alt="" class="m-1">
+<div id="createPostModal" class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-60 backdrop-blur-sm transition-opacity duration-300 flex items-center justify-center">
+    
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 transform transition-all scale-95 opacity-0" id="createPostContent">
+        
+        <div class="flex justify-between items-center px-6 py-4 border-b border-gray-100">
+            <h3 class="text-lg font-bold text-gray-800">Create New Post</h3>
+            <button onclick="closeModal('createPostModal')" class="text-gray-400 hover:text-gray-600 transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
 
-                        <label for="recipient-name" class="col-form-label">Photo</label>
-                        <input type="file" name="image_upload" class="form-control" id="recipient-name">
-
+        <div class="p-6">
+            <form action="upload" method="POST" enctype="multipart/form-data" class="space-y-4">
+                {% csrf_token %}
+                
+                <div class="w-full">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Upload Photo</label>
+                    <div class="flex items-center justify-center w-full">
+                        <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-48 border-2 border-indigo-300 border-dashed rounded-xl cursor-pointer bg-indigo-50 hover:bg-indigo-100 transition">
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                <i class="fa-solid fa-cloud-arrow-up text-3xl text-indigo-500 mb-2"></i>
+                                <p class="text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                                <p class="text-xs text-gray-400">SVG, PNG, JPG or GIF</p>
+                            </div>
+                            <input id="dropzone-file" type="file" name="image_upload" class="hidden" required onchange="previewImage(event)" />
+                        </label>
                     </div>
-                    <div class="mb-3">
-                        <label for="message-text" class="col-form-label">Caption</label>
-                        <textarea class="form-control" name="caption" placeholder="Caption..."
-                            id="message-text"></textarea>
-                    </div>
+                    <img id="image-preview" class="mt-4 w-full h-48 object-cover rounded-xl hidden" src="#" alt="Preview" />
+                </div>
 
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="submit" class="btn btn-primary">Create Post</button>
-            </div>
+                <div>
+                    <label for="caption" class="block text-sm font-medium text-gray-700 mb-2">Caption</label>
+                    <textarea name="caption" id="caption" rows="3" placeholder="Write a caption..." 
+                        class="block w-full px-4 py-3 text-gray-700 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-500 transition resize-none"></textarea>
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-2">
+                    <button type="button" onclick="closeModal('createPostModal')" class="px-5 py-2.5 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 hover:text-gray-800 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition">
+                        Share Post
+                    </button>
+                </div>
             </form>
         </div>
     </div>
 </div>
+
+<script>
+    // Preview Image Script
+    function previewImage(event) {
+        const reader = new FileReader();
+        reader.onload = function(){
+            const output = document.getElementById('image-preview');
+            output.src = reader.result;
+            output.classList.remove('hidden');
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+</script>
